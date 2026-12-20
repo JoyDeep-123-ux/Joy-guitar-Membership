@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { LESSONS, MEMBERSHIP_PRICE_INR } from "@/lib/lessons";
 import LevelSlides from "@/components/LevelSlides";
-import PenguinWelcome from "@/components/PenguinWelcome";
 
 export default function HomePage() {
   return (
     <>
-      <PenguinWelcome />
       <section className="hero">
         <span className="badge">Beginner to Intermediate · Hindi voiceover · Arrows on every part taught</span>
         <h1>Learn guitar step by step with <span className="gold">Joy</span>.</h1>
