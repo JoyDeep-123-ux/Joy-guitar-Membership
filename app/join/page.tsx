@@ -1,5 +1,7 @@
 import Link from "next/link";
 import QrPaymentSession from "@/components/QrPaymentSession";
+import RazorpayCheckout from "@/components/RazorpayCheckout";
+import { razorpayConfigured } from "@/lib/razorpay";
 import { getCurrentUser, getMembershipState } from "@/lib/auth";
 import { MEMBERSHIP_PRICE_INR, WHATSAPP_NUMBER } from "@/lib/lessons";
 import { formatDateIN } from "@/lib/membership";
@@ -34,8 +36,8 @@ export default async function JoinPage() {
           )}
         </section>
         <section className="card">
-          <h2>2. Pay ₹{MEMBERSHIP_PRICE_INR} by QR — 5 minutes only</h2>
-          {user ? <QrPaymentSession price={MEMBERSHIP_PRICE_INR} /> : (
+          <h2>2. Pay ₹{MEMBERSHIP_PRICE_INR}{razorpayConfigured ? " online" : " by QR — 5 minutes only"}</h2>
+          {user ? (razorpayConfigured ? <RazorpayCheckout price={MEMBERSHIP_PRICE_INR} /> : <QrPaymentSession price={MEMBERSHIP_PRICE_INR} />) : (
             <p className="muted">Please <Link href="/login?next=/join">log in</Link> first so Joy knows which account to unlock. The QR is then shown for 5 minutes.</p>
           )}
           <p>
@@ -51,8 +53,8 @@ export default async function JoinPage() {
           </p>
         </section>
         <section className="card">
-          <h2>3. Joy approves you</h2>
-          <p className="muted">After approval, log in and open Lessons — every video plays for one month.</p>
+          <h2>3. Course opens</h2>
+          <p className="muted">{razorpayConfigured ? "As soon as payment is done, every video plays for one month." : "After Joy approves, log in and open Lessons — every video plays for one month."}</p>
           <Link className="btn" href="/lessons">Go to lessons</Link>
         </section>
       </div>
