@@ -43,21 +43,12 @@ export default function PenguinWelcome() {
             animation: "bubbleBob 1s ease-in-out infinite",
           }}
         >
-          Hii! 👋 Welcome to your class! 🎸
+          Hii! 👋 Welcome to your class! 🎸 Tap penguin to hear
         </div>
         <div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/penguin.webp"
-            alt="Cute penguin waving hii"
-            style={{
-              width: 260,
-              maxWidth: "75vw",
-              animation: "penguinWave 0.9s ease-in-out infinite",
-              transformOrigin: "50% 90%",
-              filter: "drop-shadow(0 18px 24px rgba(0,0,0,.35))",
-            }}
-          />
+          <video src="/penguin.mp4" autoPlay muted loop playsInline
+            onClick={(e) => { e.stopPropagation(); const v = e.currentTarget; v.muted = false; v.currentTime = 0; v.play(); }}
+            style={{ width: 260, maxWidth: "75vw", borderRadius: 24, boxShadow: "0 18px 24px rgba(0,0,0,.35)", cursor: "pointer" }} />
         </div>
         <button type="button" className="btn" onClick={() => setShow(false)}>Start learning ▶</button>
       </div>
