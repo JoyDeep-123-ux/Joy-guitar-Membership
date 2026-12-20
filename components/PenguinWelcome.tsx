@@ -87,6 +87,7 @@ export default function PenguinWelcome() {
             <rect x="88" y="150" width="34" height="7" rx="3" fill="#78350f" transform="rotate(-28 88 150)" />
           </g>
         </svg>
+        <div style={{ display: "inline-block", background: "#fff", border: "2px solid #14213d", borderRadius: 18, padding: "6px 16px", fontWeight: 700, color: "#14213d", fontSize: 20, marginBottom: 4 }}>Hyy! 👋</div>
         <h2 style={{ margin: "6px 0 4px", color: "#14213d" }}>Welcome to your class! 🎸</h2>
         <p style={{ margin: "0 0 16px", color: "#555" }}>Joy&apos;s Guitar Lessons is happy to see you.</p>
         <button type="button" className="btn" onClick={() => setShow(false)}>Start learning ▶</button>
