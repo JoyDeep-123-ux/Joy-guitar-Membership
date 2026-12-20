@@ -23,6 +23,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <nav>
               <Link href="/lessons">Lessons</Link>
               <Link href="/join">Join ₹10/month</Link>
+              <Link href="/help">24h Help</Link>
+              <Link href="/refund">Refund</Link>
               {user ? (
                 <>
                   <Link href="/dashboard">My membership</Link>
@@ -50,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <footer>
-          <div className="wrap">Joy&apos;s Guitar Lessons · Beginner to Intermediate · 30 lessons · 10 minutes each</div>
+          <div className="wrap">Joy&apos;s Guitar Lessons · Beginner to Intermediate · 30 lessons · 10 minutes each · <Link href="/help">24 Hours Help Centre</Link> · <Link href="/refund">Refund</Link></div>
         </footer>
       </body>
     </html>

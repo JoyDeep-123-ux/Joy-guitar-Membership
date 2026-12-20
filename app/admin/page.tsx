@@ -12,12 +12,13 @@ export default async function AdminPage() {
   const admin = createAdminClient();
   if (!admin) return <div className="notice error">Supabase service key is not configured.</div>;
 
-  const [{ data: pending }, { data: profiles }, { data: memberships }, { data: auditRows }] =
+  const [{ data: pending }, { data: profiles }, { data: memberships }, { data: auditRows }, { data: supportRows }] =
     await Promise.all([
       admin.from("payment_requests").select("*").eq("status", "pending").order("created_at"),
       admin.from("profiles").select("id,email,full_name,phone,role,created_at").order("created_at"),
       admin.from("memberships").select("*"),
       admin.from("audit_log").select("*").order("created_at", { ascending: false }).limit(20),
+      admin.from("support_requests").select("*").order("created_at", { ascending: false }).limit(50),
     ]);
 
   const { data: sessions } = await admin.from("payment_sessions").select("*");
@@ -121,6 +122,19 @@ export default async function AdminPage() {
       </table>
       </div>
 
+            <h2>Help &amp; refund requests</h2>
+      {(supportRows ?? []).length === 0 ? <p className="muted">No help or refund requests yet.</p> : (
+        <ul>
+          {(supportRows as Row[]).map((r) => (
+            <li key={r.id as string}>
+              <strong>{r.kind === "refund" ? "💸 Refund" : "🆘 Help"}</strong> — {r.name as string} · {r.phone as string}
+              {r.email ? <> · {r.email as string}</> : null}<br />
+              {r.message as string}<br />
+              <span className="muted">{formatDateIN(r.created_at as string)} · {r.status as string}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <h2>Recent admin activity</h2>
       <ul>
         {((auditRows ?? []) as Row[]).map((row) => (
