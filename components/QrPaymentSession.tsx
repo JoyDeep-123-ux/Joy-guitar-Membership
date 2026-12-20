@@ -74,14 +74,14 @@ export default function QrPaymentSession({ price }: { price: number }) {
       <div className="notice" role="timer" aria-live="polite">
         ⏳ Time left to pay and submit proof: <strong>{mm}:{ss}</strong>
       </div>
-      <Image className="qr" src={PHONEPE_QR_DATA_URI} alt="Joy's PhonePe QR code for membership payment" width={340} height={586} priority unoptimized />
+      <Image className="qr" src={PHONEPE_QR_DATA_URI} alt="Joy's PhonePe QR code for membership payment" width={340} height={384} priority unoptimized />
       <p className="muted">
         On a laptop: scan with PhonePe, Google Pay, Paytm or any UPI app. On the
         same phone: save/screenshot this QR, then in your UPI app choose
         “Scan QR from gallery”. Check the name your UPI app shows matches the QR
         before paying ₹{price}.
       </p>
-      <p><a className="btn secondary" href={PHONEPE_QR_DATA_URI} download="joy-phonepe-qr.jpg">Save QR image</a></p>
+      <p><a className="btn secondary" href={PHONEPE_QR_DATA_URI} download="joy-phonepe-qr.webp">Save QR image</a></p>
       <h3>Submit proof before the timer ends</h3>
       <PaymentProofForm sessionId={session.id} />
     </div>
