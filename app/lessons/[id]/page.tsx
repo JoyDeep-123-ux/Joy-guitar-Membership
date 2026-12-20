@@ -4,6 +4,7 @@ import { getMembershipState, getProfile, requireUser } from "@/lib/auth";
 import { LESSONS } from "@/lib/lessons";
 import { formatDateIN } from "@/lib/membership";
 import { createAdminClient } from "@/lib/supabase/server";
+import VideoPlayer from "@/components/VideoPlayer";
 
 export const dynamic = "force-dynamic";
 
@@ -89,7 +90,7 @@ export default async function LessonPlayerPage({
       <p className="muted">{topic} · Membership active until {formatDateIN(membership?.expires_at ?? null)}</p>
       {signedUrl ? (
         // Signed, expiring URL issued only after the membership check above.
-        <video controls controlsList="nodownload" disablePictureInPicture playsInline preload="metadata" src={signedUrl} />
+        <VideoPlayer src={signedUrl} email={user.email ?? ""} />
       ) : (
         <div className="notice">{videoError}</div>
       )}
