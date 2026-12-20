@@ -47,7 +47,7 @@ create table if not exists public.payment_requests (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references public.profiles(id) on delete cascade,
   session_id uuid references public.payment_sessions(id),
-  amount_paise int not null default 20000 check (amount_paise = 20000),
+  amount_paise int not null default 1000 check (amount_paise = 1000),
   utr text,
   proof_path text,
   note text,

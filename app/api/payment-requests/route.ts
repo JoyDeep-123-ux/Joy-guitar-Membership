@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
 
   const { error } = await admin.from("payment_requests").insert({
     user_id: user.id,
-    amount_paise: 20000,
+    amount_paise: 1000,
     utr: utr || null,
     proof_path: proofPath,
     note: note || null,

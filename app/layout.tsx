@@ -9,7 +9,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export const metadata: Metadata = {
   title: "Joy's Guitar Lessons",
   description:
-    "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each. Membership ₹200/month.",
+    "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each. Membership ₹10/month.",
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -22,7 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/"><strong>🎸 Joy&apos;s Guitar Lessons</strong></Link>
             <nav>
               <Link href="/lessons">Lessons</Link>
-              <Link href="/join">Join ₹200/month</Link>
+              <Link href="/join">Join ₹10/month</Link>
               {user ? (
                 <>
                   <Link href="/dashboard">My membership</Link>

@@ -55,7 +55,7 @@ export default async function AdminPage() {
                   {student?.email as string}<br />{student?.phone as string}
                 </td>
                 <td>
-                  ₹200{req.utr ? <><br />UTR: {req.utr as string}</> : null}
+                  ₹10{req.utr ? <><br />UTR: {req.utr as string}</> : null}
                   {req.note ? <><br />Note: {req.note as string}</> : null}
                   {(() => { const sess = sessionById.get(req.session_id as string); return sess ? (
                     <><br />QR window: {new Date(sess.started_at as string).toLocaleTimeString("en-IN")}–{new Date(sess.expires_at as string).toLocaleTimeString("en-IN")}

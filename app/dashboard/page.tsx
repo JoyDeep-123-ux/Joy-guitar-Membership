@@ -48,7 +48,7 @@ export default async function DashboardPage({
         ) : (
           <>
             <p>🔒 No active membership{state.membership?.expires_at ? ` — it ended on ${formatDateIN(state.membership.expires_at)}` : ""}.</p>
-            <Link className="btn" href="/join">Join / renew — ₹200/month</Link>
+            <Link className="btn" href="/join">Join / renew — ₹10/month</Link>
           </>
         )}
       </section>

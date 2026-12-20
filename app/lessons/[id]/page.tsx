@@ -54,10 +54,10 @@ export default async function LessonPlayerPage({
           {membership?.expires_at
             ? `Your membership ended on ${formatDateIN(membership.expires_at)}, so this video is locked again.`
             : "This video is for members only."}{" "}
-          Pay ₹200 for one month and send your payment proof — Joy will approve
+          Pay ₹10 for one month and send your payment proof — Joy will approve
           you and the videos will unlock.
         </div>
-        <Link className="btn" href="/join">Join / renew — ₹200/month</Link>
+        <Link className="btn" href="/join">Join / renew — ₹10/month</Link>
       </>
     );
   }

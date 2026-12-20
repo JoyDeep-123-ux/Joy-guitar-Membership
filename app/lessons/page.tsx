@@ -34,7 +34,7 @@ export default async function LessonsPage() {
       ) : (
         <div className="notice">
           🔒 Lessons are locked for non-members and after membership expiry.{" "}
-          <Link href="/join">Join or renew for ₹200/month</Link> to unlock them.
+          <Link href="/join">Join or renew for ₹10/month</Link> to unlock them.
         </div>
       )}
       <div className="grid">
