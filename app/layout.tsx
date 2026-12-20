@@ -52,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {children}
         </main>
         <footer>
-          <div className="wrap">Joy&apos;s Guitar Lessons · Beginner to Intermediate · 30 lessons · 10 minutes each · <Link href="/help">24 Hours Help Centre</Link> · <Link href="/refund">Refund</Link></div>
+          <div className="wrap">Joy&apos;s Guitar Lessons · Beginner to Intermediate · 30 lessons · 10 minutes each · <Link href="/help">24 Hours Help Centre</Link> · <Link href="/refund">Refund</Link> · <Link href="/policy">Policies</Link> · <Link href="/licence">Licence</Link></div>
         </footer>
       </body>
     </html>
