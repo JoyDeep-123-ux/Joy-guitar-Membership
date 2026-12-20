@@ -31,7 +31,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
     setBusy(true);
     try {
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
           options: {
@@ -40,7 +40,13 @@ export default function AuthForm({ mode }: { mode: Mode }) {
           },
         });
         if (error) throw error;
-        setMessage("Account created. Please check your email and tap the confirmation link, then log in and join.");
+        if (data.session) {
+          setMessage("Account created. Taking you to join…");
+          router.push("/join");
+          router.refresh();
+        } else {
+          setMessage("Account created. Please log in and join.");
+        }
       } else if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
@@ -60,7 +66,12 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         router.refresh();
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+      const raw = err instanceof Error ? err.message : "";
+      setError(
+        /rate limit/i.test(raw)
+          ? "Too many tries right now. Please wait a few minutes and try again, or message Joy on WhatsApp."
+          : raw || "Something went wrong. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
