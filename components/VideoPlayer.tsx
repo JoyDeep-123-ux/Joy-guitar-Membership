@@ -32,6 +32,7 @@ export default function VideoPlayer({ src, email }: { src: string; email: string
         src={src}
         style={{ width: "100%", display: "block" }}
       />
+      {pos % 2 === 0 ? (
       <div
         aria-hidden
         style={{
@@ -50,11 +51,12 @@ export default function VideoPlayer({ src, email }: { src: string; email: string
       >
         {email}
       </div>
+      ) : (
       <div
         aria-hidden
         style={{
           position: "absolute",
-          ...POSITIONS[(pos + 2) % POSITIONS.length],
+          ...POSITIONS[pos],
           color: "rgba(255,215,130,0.75)",
           background: "rgba(0,0,0,0.25)",
           padding: "2px 8px",
@@ -69,6 +71,7 @@ export default function VideoPlayer({ src, email }: { src: string; email: string
       >
         🎸 Joy&apos;s Guitar Lessons
       </div>
+      )}
     </div>
   );
 }
