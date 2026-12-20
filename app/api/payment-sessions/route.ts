@@ -2,9 +2,9 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
 
-export const QR_WINDOW_SECONDS = 5 * 60;
+export const QR_WINDOW_SECONDS = 30 * 24 * 60 * 60;
 
-/** Starts a 5-minute QR payment session for the signed-in student. */
+/** Starts a QR payment session (no time limit for students) for the signed-in student. */
 export async function POST() {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Please log in first." }, { status: 401 });

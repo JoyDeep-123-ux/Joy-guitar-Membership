@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   const form = await request.formData();
   const sessionId = String(form.get("sessionId") || "");
   if (!sessionId) {
-    return NextResponse.json({ error: "Start a fresh 5-minute payment session first." }, { status: 400 });
+    return NextResponse.json({ error: "Start a payment session first." }, { status: 400 });
   }
   const { data: session } = await admin
     .from("payment_sessions")
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
   if (!withinWindow) {
     await admin.from("payment_sessions").update({ status: "expired" }).eq("id", sessionId);
     return NextResponse.json(
-      { error: "Your 5-minute QR time ended. Start a fresh payment session, or message Joy on WhatsApp if you already paid." },
+      { error: "This payment session ended. Start a fresh payment session, or message Joy on WhatsApp if you already paid." },
       { status: 410 },
     );
   }

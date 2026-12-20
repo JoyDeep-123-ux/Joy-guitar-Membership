@@ -53,19 +53,17 @@ export default function QrPaymentSession({ price }: { price: number }) {
   }
 
   const expired = session !== null && secondsLeft <= 0;
-  const mm = Math.floor(secondsLeft / 60);
-  const ss = String(secondsLeft % 60).padStart(2, "0");
 
   if (!session) {
     return (
       <div>
         <p className="muted">
-          The QR code is shown for <strong>5 minutes only</strong>. Please be ready to
-          pay ₹{price} and submit your payment proof within those 5 minutes.
+          Tap below to show the QR code. There is <strong>no time limit</strong> —
+          pay ₹{price} whenever you are ready, then submit your payment proof.
         </p>
         {error && <div className="notice error">{error}</div>}
         <button className="btn" onClick={start} disabled={busy} type="button">
-          {busy ? "Starting…" : "Start payment — show QR for 5 minutes"}
+          {busy ? "Starting…" : "Start payment — show QR"}
         </button>
       </div>
     );
@@ -75,12 +73,11 @@ export default function QrPaymentSession({ price }: { price: number }) {
     return (
       <div>
         <div className="notice error">
-          ⏰ Your 5-minute QR time is finished, so the QR is hidden. If you already
-          paid, message Joy on WhatsApp with your screenshot. Otherwise start a
-          fresh payment session.
+          This payment session ended. If you already paid, message Joy on
+          WhatsApp with your screenshot. Otherwise start a fresh payment session.
         </div>
         <button className="btn" onClick={start} disabled={busy} type="button">
-          Start a fresh 5-minute payment session
+          Start a fresh payment session
         </button>
       </div>
     );
@@ -88,9 +85,6 @@ export default function QrPaymentSession({ price }: { price: number }) {
 
   return (
     <div>
-      <div className="notice" role="timer" aria-live="polite">
-        ⏳ Time left to pay and submit proof: <strong>{mm}:{ss}</strong>
-      </div>
       {qrDataUri ? (
         <Image className="qr" src={qrDataUri} alt={`UPI QR code to pay ₹${price} to ${PAYEE_NAME}`} width={340} height={340} priority unoptimized />
       ) : (
@@ -104,7 +98,7 @@ export default function QrPaymentSession({ price }: { price: number }) {
         before paying ₹{price}.
       </p>
       {qrDataUri && <p><a className="btn secondary" href={qrDataUri} download="joy-upi-qr.png">Save QR image</a></p>}
-      <h3>Submit proof before the timer ends</h3>
+      <h3>Submit your payment proof</h3>
       <PaymentProofForm sessionId={session.id} />
     </div>
   );

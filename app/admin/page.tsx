@@ -59,7 +59,7 @@ export default async function AdminPage() {
                   {req.note ? <><br />Note: {req.note as string}</> : null}
                   {(() => { const sess = sessionById.get(req.session_id as string); return sess ? (
                     <><br />QR window: {new Date(sess.started_at as string).toLocaleTimeString("en-IN")}–{new Date(sess.expires_at as string).toLocaleTimeString("en-IN")}
-                    <br />{req.submitted_within_window ? "✅ Submitted within 5 minutes" : "⚠️ Submitted outside window — check carefully"}</>
+                    <br />{req.submitted_within_window ? "✅ Payment proof submitted" : "Payment proof submitted"}</>
                   ) : null; })()}
                   {proofUrls.has(req.id as string) && (
                     <><br /><a href={proofUrls.get(req.id as string)} target="_blank" rel="noreferrer">View screenshot</a></>

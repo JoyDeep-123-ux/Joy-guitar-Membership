@@ -36,9 +36,9 @@ export default async function JoinPage() {
           )}
         </section>
         <section className="card">
-          <h2>2. Pay ₹{MEMBERSHIP_PRICE_INR}{razorpayConfigured ? " online" : " by QR — 5 minutes only"}</h2>
+          <h2>2. Pay ₹{MEMBERSHIP_PRICE_INR}{razorpayConfigured ? " online" : " by QR"}</h2>
           {user ? (razorpayConfigured ? <RazorpayCheckout price={MEMBERSHIP_PRICE_INR} /> : <QrPaymentSession price={MEMBERSHIP_PRICE_INR} />) : (
-            <p className="muted">Please <Link href="/login?next=/join">log in</Link> first so Joy knows which account to unlock. The QR is then shown for 5 minutes.</p>
+            <p className="muted">Please <Link href="/login?next=/join">log in</Link> first so Joy knows which account to unlock. The QR is then shown with no time limit.</p>
           )}
           <p>
             You can also send your screenshot on WhatsApp:{" "}
@@ -47,9 +47,7 @@ export default async function JoinPage() {
             </a>
           </p>
           <p className="muted">
-            Note: the 5-minute limit is enforced by this website and Joy&apos;s approval
-            check. A personal bank QR itself cannot be switched off in the banking system,
-            so always check the name and amount in your UPI app before paying.
+            Always check the name and amount in your UPI app before paying.
           </p>
         </section>
         <section className="card">
