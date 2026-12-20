@@ -17,7 +17,7 @@ export default function PenguinWelcome() {
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        background: "rgba(10,15,35,0.55)",
+        background: "rgba(10,15,35,0.45)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -25,31 +25,40 @@ export default function PenguinWelcome() {
       }}
     >
       <style>{`
-        @keyframes penguinBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+        @keyframes penguinWave{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-12px)}}
         @keyframes penguinPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
-        @keyframes waveHand{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-38deg)}75%{transform:rotate(18deg)}}
-        @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
-        .penguin-body{animation:penguinBounce 1.1s ease-in-out infinite;transform-origin:50% 90%}
-        .penguin-arm{animation:waveHand .7s ease-in-out infinite;transform-origin:168px 118px}
-        .penguin-eye{animation:blink 3s infinite;transform-origin:center;transform-box:fill-box}
+        @keyframes bubbleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
       `}</style>
-      <div
-        style={{
-          background: "linear-gradient(180deg,#fff8ec,#ffffff)",
-          borderRadius: 28,
-          padding: "22px 24px",
-          textAlign: "center",
-          maxWidth: 360,
-          width: "100%",
-          animation: "penguinPop .45s ease",
-          boxShadow: "0 20px 60px rgba(0,0,0,.35)",
-        }}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/penguin.jpg" alt="Cute penguin saying hii" style={{ width: 230, height: 300, objectFit: "cover", borderRadius: 20, animation: "penguinBounce 1.1s ease-in-out infinite" }} />
-        <div style={{ display: "inline-block", background: "#fff", border: "2px solid #14213d", borderRadius: 18, padding: "6px 16px", fontWeight: 700, color: "#14213d", fontSize: 20, marginBottom: 4 }}>Hii! 👋</div>
-        <h2 style={{ margin: "6px 0 4px", color: "#14213d" }}>Welcome to your class! 🎸</h2>
-        <p style={{ margin: "0 0 16px", color: "#555" }}>Joy&apos;s Guitar Lessons is happy to see you.</p>
+      <div style={{ textAlign: "center", animation: "penguinPop .45s ease" }}>
+        <div
+          style={{
+            display: "inline-block",
+            background: "#fff",
+            borderRadius: 22,
+            padding: "10px 22px",
+            fontWeight: 800,
+            color: "#14213d",
+            fontSize: 24,
+            boxShadow: "0 10px 30px rgba(0,0,0,.25)",
+            animation: "bubbleBob 1s ease-in-out infinite",
+          }}
+        >
+          Hii! 👋 Welcome to your class! 🎸
+        </div>
+        <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/penguin.webp"
+            alt="Cute penguin waving hii"
+            style={{
+              width: 260,
+              maxWidth: "75vw",
+              animation: "penguinWave 0.9s ease-in-out infinite",
+              transformOrigin: "50% 90%",
+              filter: "drop-shadow(0 18px 24px rgba(0,0,0,.35))",
+            }}
+          />
+        </div>
         <button type="button" className="btn" onClick={() => setShow(false)}>Start learning ▶</button>
       </div>
     </div>
