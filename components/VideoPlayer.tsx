@@ -50,6 +50,25 @@ export default function VideoPlayer({ src, email }: { src: string; email: string
       >
         {email}
       </div>
+      <div
+        aria-hidden
+        style={{
+          position: "absolute",
+          ...POSITIONS[(pos + 2) % POSITIONS.length],
+          color: "rgba(255,215,130,0.75)",
+          background: "rgba(0,0,0,0.25)",
+          padding: "2px 8px",
+          borderRadius: 6,
+          fontSize: 13,
+          fontWeight: 600,
+          pointerEvents: "none",
+          userSelect: "none",
+          transition: "all 1s ease",
+          zIndex: 2,
+        }}
+      >
+        🎸 Joy&apos;s Guitar Lessons
+      </div>
     </div>
   );
 }
