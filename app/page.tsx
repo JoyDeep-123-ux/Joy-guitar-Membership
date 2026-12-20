@@ -30,12 +30,17 @@ export default function HomePage() {
 
       <section>
         <h2>The 30-lesson course</h2>
+        <p>
+          <a className="btn small" href="#l1">🎸 L1 · Lessons 1–10</a>{" "}
+          <a className="btn small secondary" href="#l2">L2 · Lessons 11–20</a>{" "}
+          <a className="btn small secondary" href="#l3">L3 · Lessons 21–30</a>
+        </p>
         {[
           { code: "L1", name: "Level 1 (L1) — Beginner", range: "Lessons 1–10", items: LESSONS.filter((l) => l.id <= 10) },
           { code: "L2", name: "Level 2 (L2) — Growing Player", range: "Lessons 11–20", items: LESSONS.filter((l) => l.id > 10 && l.id <= 20) },
           { code: "L3", name: "Level 3 (L3) — Intermediate", range: "Lessons 21–30", items: LESSONS.filter((l) => l.id > 20) },
         ].map((group) => (
-          <div key={group.code}>
+          <div key={group.code} id={group.code.toLowerCase()}>
             <h3>🎸 {group.name}</h3>
             <p className="muted">{group.range}</p>
             <div className="grid">

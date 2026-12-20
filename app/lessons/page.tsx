@@ -26,6 +26,11 @@ export default async function LessonsPage() {
   return (
     <>
       <h1>Lessons</h1>
+      <p>
+        <a className="btn small" href="#l1">🎸 L1 · Lessons 1–10</a>{" "}
+        <a className="btn small secondary" href="#l2">L2 · Lessons 11–20</a>{" "}
+        <a className="btn small secondary" href="#l3">L3 · Lessons 21–30</a>
+      </p>
       {state.active ? (
         <div className="notice success">
           ✅ Your membership is active until <strong>{formatDateIN(state.membership?.expires_at ?? null)}</strong>.
@@ -42,7 +47,7 @@ export default async function LessonsPage() {
         { code: "L2", name: "Level 2 (L2) — Growing Player", range: "Lessons 11–20", items: lessons.filter((l) => l.id > 10 && l.id <= 20) },
         { code: "L3", name: "Level 3 (L3) — Intermediate", range: "Lessons 21–30", items: lessons.filter((l) => l.id > 20) },
       ].map((group) => (
-        <section key={group.code}>
+        <section key={group.code} id={group.code.toLowerCase()}>
           <h2>🎸 {group.name}</h2>
           <p className="muted">{group.range} · 10 lessons · 10 minutes each</p>
           <div className="grid">
