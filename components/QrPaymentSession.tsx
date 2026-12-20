@@ -3,7 +3,12 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import PaymentProofForm from "./PaymentProofForm";
-import { PHONEPE_QR_DATA_URI } from "@/lib/phonepeQr";
+import QRCode from "qrcode";
+
+// Joy's UPI ID from the PhonePe QR Joy provided. The amount is added so the
+// payment app shows the exact membership price after scanning.
+const UPI_ID = "9394906834@axl";
+const PAYEE_NAME = "JOYDEEP GUWALA";
 
 type Session = { id: string; startedAt: string; expiresAt: string };
 
@@ -12,6 +17,18 @@ export default function QrPaymentSession({ price }: { price: number }) {
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [qrDataUri, setQrDataUri] = useState<string | null>(null);
+
+  useEffect(() => {
+    const upiUrl =
+      `upi://pay?pa=${encodeURIComponent(UPI_ID)}` +
+      `&pn=${encodeURIComponent(PAYEE_NAME)}` +
+      `&am=${price.toFixed(2)}&cu=INR` +
+      `&tn=${encodeURIComponent("Joy's Guitar Lessons membership - 1 month")}`;
+    QRCode.toDataURL(upiUrl, { width: 680, margin: 2 })
+      .then(setQrDataUri)
+      .catch(() => setQrDataUri(null));
+  }, [price]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -74,14 +91,19 @@ export default function QrPaymentSession({ price }: { price: number }) {
       <div className="notice" role="timer" aria-live="polite">
         ⏳ Time left to pay and submit proof: <strong>{mm}:{ss}</strong>
       </div>
-      <Image className="qr" src={PHONEPE_QR_DATA_URI} alt="Joy's PhonePe QR code for membership payment" width={340} height={384} priority unoptimized />
+      {qrDataUri ? (
+        <Image className="qr" src={qrDataUri} alt={`UPI QR code to pay ₹${price} to ${PAYEE_NAME}`} width={340} height={340} priority unoptimized />
+      ) : (
+        <p className="muted">Loading QR…</p>
+      )}
+      <p><strong>Pay exactly ₹{price}</strong> to {PAYEE_NAME}. The amount will show automatically in your payment app after scanning.</p>
       <p className="muted">
         On a laptop: scan with PhonePe, Google Pay, Paytm or any UPI app. On the
         same phone: save/screenshot this QR, then in your UPI app choose
         “Scan QR from gallery”. Check the name your UPI app shows matches the QR
         before paying ₹{price}.
       </p>
-      <p><a className="btn secondary" href={PHONEPE_QR_DATA_URI} download="joy-phonepe-qr.webp">Save QR image</a></p>
+      {qrDataUri && <p><a className="btn secondary" href={qrDataUri} download="joy-upi-qr.png">Save QR image</a></p>}
       <h3>Submit proof before the timer ends</h3>
       <PaymentProofForm sessionId={session.id} />
     </div>
