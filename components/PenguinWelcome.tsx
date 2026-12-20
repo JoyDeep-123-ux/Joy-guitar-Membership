@@ -17,7 +17,7 @@ export default function PenguinWelcome() {
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        background: "rgba(10,15,35,0.45)",
+        background: "rgba(255,248,236,0.92)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -48,7 +48,7 @@ export default function PenguinWelcome() {
         <div>
           <video src="/penguin.mp4" autoPlay muted loop playsInline
             onClick={(e) => { e.stopPropagation(); const v = e.currentTarget; v.muted = false; v.currentTime = 0; v.play(); }}
-            style={{ width: 260, maxWidth: "75vw", borderRadius: 24, boxShadow: "0 18px 24px rgba(0,0,0,.35)", cursor: "pointer" }} />
+            style={{ width: 260, maxWidth: "75vw", borderRadius: 24, mixBlendMode: "multiply", cursor: "pointer" }} />
         </div>
         <button type="button" className="btn" onClick={() => setShow(false)}>Start learning ▶</button>
       </div>
