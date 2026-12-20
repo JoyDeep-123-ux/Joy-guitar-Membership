@@ -65,6 +65,7 @@ export default async function LessonPlayerPage({
   }
 
   let signedUrl: string | null = null;
+  let notesUrl: string | null = null;
   let videoError: string | null = null;
   if (admin) {
     const { data, error } = await admin.storage
@@ -72,6 +73,11 @@ export default async function LessonPlayerPage({
       .createSignedUrl(videoPath, 60 * 30); // 30-minute signed URL
     if (error) videoError = "This lesson video has not been uploaded yet. Please check back soon.";
     else signedUrl = data.signedUrl;
+    const notesPath = `lesson-${String(lessonId).padStart(2, "0")}-notes.pdf`;
+    const { data: notesData } = await admin.storage
+      .from("lesson-videos")
+      .createSignedUrl(notesPath, 60 * 30);
+    if (notesData) notesUrl = notesData.signedUrl;
   } else {
     videoError = "Video storage is not configured yet (see README).";
   }
@@ -86,6 +92,16 @@ export default async function LessonPlayerPage({
         <video controls controlsList="nodownload" disablePictureInPicture playsInline preload="metadata" src={signedUrl} />
       ) : (
         <div className="notice">{videoError}</div>
+      )}
+      {notesUrl && (
+        <section className="card">
+          <h2>📄 Lesson {lessonId} PDF Notes</h2>
+          <p className="muted">Download the notes for this lesson and practise with them.</p>
+          <p>
+            <a className="btn" href={notesUrl} target="_blank" rel="noreferrer">Open PDF notes</a>{" "}
+            <a className="btn secondary" href={notesUrl} download={`lesson-${String(lessonId).padStart(2, "0")}-notes.pdf`}>Download PDF</a>
+          </p>
+        </section>
       )}
       <p className="muted">
         Practise slowly with the arrow. {lessonId < 30 && (
