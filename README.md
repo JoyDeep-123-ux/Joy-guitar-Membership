@@ -1,7 +1,7 @@
 # Joy's Guitar Lessons — Student Membership System
 
 A complete, online-ready website where students create their own login,
-pay **₹10/month** using Joy's personal PhonePe QR code, send payment proof,
+pay **₹199/month** using Joy's personal PhonePe QR code, send payment proof,
 and Joy approves them. Approved students can watch all **30 lesson videos**
 (10 minutes each, Hindi voiceover with arrows) for **one calendar month**.
 When the month ends, videos **lock automatically** until the student renews.
@@ -132,7 +132,7 @@ it only goes into Vercel's environment variables, never into code or chat.
 - **Extend manually:** Admin → student list → **Extend 1 month**.
 - **Remove access:** Admin → **Revoke** (videos lock immediately).
 - **Change QR code:** replace `public/phonepe-qr.jpg` and redeploy.
-- **Change price:** the ₹10 price is in `lib/lessons.ts`
+- **Change price:** the ₹199 price is in `lib/lessons.ts`
   (`MEMBERSHIP_PRICE_INR`), the database check `amount_paise = 1000`, and
   the join-page copy — change all together.
 

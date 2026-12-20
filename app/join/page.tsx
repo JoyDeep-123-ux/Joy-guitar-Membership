@@ -12,7 +12,7 @@ export default async function JoinPage() {
   const user = await getCurrentUser();
   const state = user ? await getMembershipState(user.id) : { membership: null, active: false };
   const whatsappText = encodeURIComponent(
-    "Hello Joy, I have paid ₹10 for one month of Joy's Guitar Lessons. I am sending my payment screenshot for approval.",
+    "Hello Joy, I have paid ₹199 for one month of Joy's Guitar Lessons. I am sending my payment screenshot for approval.",
   );
 
   return (
