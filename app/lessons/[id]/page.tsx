@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMembershipState, requireUser } from "@/lib/auth";
+import { getMembershipState, getProfile, requireUser } from "@/lib/auth";
 import { LESSONS } from "@/lib/lessons";
 import { formatDateIN } from "@/lib/membership";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -23,7 +23,9 @@ export default async function LessonPlayerPage({
   if (!Number.isInteger(lessonId) || lessonId < 1 || lessonId > 30) notFound();
 
   const user = await requireUser(`/lessons/${lessonId}`);
-  const { membership, active } = await getMembershipState(user.id);
+  const { membership, active: memberActive } = await getMembershipState(user.id);
+  const profile = await getProfile(user.id);
+  const active = memberActive || profile?.role === "admin"; // Joy (admin) can always watch
 
   const seed = LESSONS.find((l) => l.id === lessonId);
   let title = seed?.title ?? `Lesson ${lessonId}`;
