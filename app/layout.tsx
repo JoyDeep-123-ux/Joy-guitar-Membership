@@ -1,0 +1,58 @@
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
+import "./globals.css";
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+
+export const metadata: Metadata = {
+  title: "Joy's Guitar Lessons",
+  description:
+    "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each. Membership ₹200/month.",
+};
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const user = isSupabaseConfigured ? await getCurrentUser() : null;
+  return (
+    <html lang="en">
+      <body>
+        <header className="site">
+          <div className="wrap">
+            <Link href="/"><strong>🎸 Joy&apos;s Guitar Lessons</strong></Link>
+            <nav>
+              <Link href="/lessons">Lessons</Link>
+              <Link href="/join">Join ₹200/month</Link>
+              {user ? (
+                <>
+                  <Link href="/dashboard">My membership</Link>
+                  <Link href="/admin">Admin</Link>
+                  <form action="/auth/signout" method="post">
+                    <button className="btn small secondary" type="submit">Log out</button>
+                  </form>
+                </>
+              ) : (
+                <>
+                  <Link href="/login">Log in</Link>
+                  <Link href="/signup">Sign up</Link>
+                </>
+              )}
+            </nav>
+          </div>
+        </header>
+        <main className="wrap">
+          {!isSupabaseConfigured && (
+            <div className="notice">
+              <strong>Setup needed:</strong> add the Supabase keys from <code>.env.example</code> to
+              switch on student logins, approvals and the video lock. See the README.
+            </div>
+          )}
+          {children}
+        </main>
+        <footer>
+          <div className="wrap">Joy&apos;s Guitar Lessons · Beginner to Intermediate · 30 lessons · 10 minutes each</div>
+        </footer>
+      </body>
+    </html>
+  );
+}
