@@ -60,7 +60,19 @@ export default function InstallApp() {
         </button>
       )}
       {showIosSteps && (
-        <span>On iPhone: tap Share ⬆️, then tap “Add to Home Screen”, then Add.</span>
+        <span>
+          On iPhone, first open this link in <strong>Safari</strong> (the Share
+          button does not show inside WhatsApp/Instagram).{" "}
+          <button
+            className="btn small secondary"
+            type="button"
+            onClick={() => navigator.clipboard?.writeText(window.location.origin)}
+          >
+            Copy link
+          </button>{" "}
+          Paste it in Safari, then tap Share ⬆️ at the bottom → scroll down →
+          “Add to Home Screen” → Add. The name will show Joy&apos;s Guitar Class.
+        </span>
       )}
     </div>
   );
