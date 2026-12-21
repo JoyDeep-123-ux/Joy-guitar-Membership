@@ -2,14 +2,18 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
+import InstallApp from "@/components/InstallApp";
 import "./globals.css";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0d4f4a" };
 
 export const metadata: Metadata = {
   title: "Joy's Guitar Lessons",
   description:
     "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each. Membership ₹199/month.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "Joy Guitar", statusBarStyle: "default" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
@@ -43,6 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
         </header>
         <main className="wrap">
+          <InstallApp />
           {!isSupabaseConfigured && (
             <div className="notice">
               <strong>Setup needed:</strong> add the Supabase keys from <code>.env.example</code> to
