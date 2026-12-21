@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each. Membership ₹199/month.",
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Joy Guitar", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Joy's Guitar Class", statusBarStyle: "default" },
   icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
