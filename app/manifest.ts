@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Joy's Guitar Lessons",
-    short_name: "Joy Guitar",
+    name: "Joy's Guitar Class",
+    short_name: "Joy's Guitar Class",
     description:
       "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each.",
     start_url: "/lessons",
