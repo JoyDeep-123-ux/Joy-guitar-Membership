@@ -26,7 +26,7 @@ export default function HomePage() {
           controls
           playsInline
           preload="metadata"
-          src="https://uiuwapshkwvvfvswsncm.supabase.co/storage/v1/object/public/free-videos/free-tutorial-em-am-web.mp4"
+          src="https://uiuwapshkwvvfvswsncm.supabase.co/storage/v1/object/public/free-videos/free-tutorial-em-am-2min-web.mp4"
           style={{ width: "100%", borderRadius: 12 }}
         />
         <p>
