@@ -19,6 +19,21 @@ export default function HomePage() {
         </p>
       </section>
 
+      <section className="card">
+        <h2>🎁 Free Tutorial — First Chords: Em &amp; Am</h2>
+        <p className="muted">Watch free, no membership needed. Learn your first two chords in Hindi, with arrows on every finger.</p>
+        <video
+          controls
+          playsInline
+          preload="metadata"
+          src="https://uiuwapshkwvvfvswsncm.supabase.co/storage/v1/object/public/free-videos/free-tutorial-em-am-web.mp4"
+          style={{ width: "100%", borderRadius: 12 }}
+        />
+        <p>
+          <Link className="btn" href="/join">Join full course — ₹{MEMBERSHIP_PRICE_INR}/month</Link>
+        </p>
+      </section>
+
       <section>
         <h2>How joining works</h2>
         <div className="steps">
