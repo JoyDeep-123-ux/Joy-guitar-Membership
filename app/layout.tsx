@@ -10,7 +10,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export const metadata: Metadata = {
   title: "Joy's Guitar Lessons",
   description:
-    "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each. Membership ₹199/month.",
+    "Beginner-to-intermediate guitar lessons in Hindi. 30 lessons, 10 minutes each. Membership ₹49/month.",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "Joy's Guitar Class", statusBarStyle: "default" },
   icons: { apple: "/icons/apple-touch-icon.png" },
@@ -26,7 +26,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link href="/"><strong>🎸 Joy&apos;s Guitar Lessons</strong></Link>
             <nav>
               <Link href="/lessons">Lessons</Link>
-              <Link href="/join">Join ₹199/month</Link>
+              <Link href="/join">Join ₹49/month</Link>
               <Link href="/help">24h Help</Link>
               <Link href="/refund">Refund</Link>
               {user ? (

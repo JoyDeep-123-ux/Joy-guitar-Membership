@@ -8,7 +8,7 @@ export default function RefundPage() {
       <h1>Refund</h1>
       <p>
         If you paid but your lessons did not unlock, or you paid by mistake, you can
-        request a refund of your ₹199 membership here.
+        request a refund of your ₹49 membership here.
       </p>
       <ul>
         <li>Send the request within 7 days of payment.</li>

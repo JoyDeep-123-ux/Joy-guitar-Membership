@@ -8,7 +8,7 @@ export default function PolicyPage() {
 
       <h2>Terms of Use</h2>
       <ul>
-        <li>Membership costs ₹199 for one month and unlocks all 30 lesson videos.</li>
+        <li>Membership costs ₹49 for one month and unlocks all 30 lesson videos.</li>
         <li>Access starts after Joy approves your payment and ends automatically after one month.</li>
         <li>Your account is for you only. Do not share your login with others.</li>
         <li>Lesson videos are for watching online only. Downloading, copying, recording or sharing them is not allowed.</li>

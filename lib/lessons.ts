@@ -59,6 +59,6 @@ export const LESSONS: LessonSeed[] = [...beginner, ...intermediate].map(
   },
 );
 
-export const MEMBERSHIP_PRICE_INR = 199;
+export const MEMBERSHIP_PRICE_INR = 49;
 export const WHATSAPP_NUMBER =
   process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919394906834";
